@@ -35,12 +35,14 @@ Ask. Do not guess.
 
 ## UI rules
 - Colours, type and shapes from MaterialTheme only.
+- The colour scheme sets every role, light and dark.
 - Spacing from MaterialTheme.spacing; no fixed height on text.
 - Every string in resources, with Hebrew.
 - Material 3 only; no XML layouts, no View Binding.
 - start/end, never left/right.
 - Size, clickable, then padding; targets ≥ 48 dp.
 - Small components, each with @ThemePreviews.
+- Check every screen in the Landscape preview too; the whole board and Play again fit without scrolling.
 
 ## State rules
 - Say how long each value must live.

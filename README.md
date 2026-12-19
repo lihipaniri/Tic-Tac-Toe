@@ -29,9 +29,9 @@ From the command line:
 | File | What it does |
 | --- | --- |
 | `game/GameRules.kt` | Pure game rules: whose turn, who won, playing a move. |
-| `game/GameScreen.kt` | `GameRoute` owns the board state; `GameScreen`, `GameStatus`, `GameBoard` and `BoardCell` are stateless. |
+| `game/GameScreen.kt` | `GameRoute` owns the board state; `GameScreen`, `GameHeader`, `GameStatus`, `GameBoard`, `BoardCell` and `PlayAgainButton` are stateless. In landscape the board sits beside the status. |
 | `ui/theme/` | Colours, shapes and the spacing scale. |
-| `ui/preview/ThemePreviews.kt` | Six preview configurations: light, dark, Hebrew, font 200%, small phone, tablet. |
+| `ui/preview/ThemePreviews.kt` | Seven preview configurations: light, dark, Hebrew, font 200%, small phone, tablet, landscape phone. |
 | `app/src/test/.../GameRulesTest.kt` | Unit tests for the rules. |
 
 Project files: [SPEC.md](SPEC.md), [CLAUDE.md](CLAUDE.md), [REVIEW_LOG.md](REVIEW_LOG.md).
