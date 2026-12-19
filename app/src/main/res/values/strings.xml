@@ -1,0 +1,9 @@
+<resources>
+    <string name="app_name">Tic Tac Toe</string>
+    <string name="status_turn">%1$s\'s turn</string>
+    <string name="status_win">%1$s wins!</string>
+    <string name="status_draw">It\'s a draw</string>
+    <string name="play_again">Play again</string>
+    <string name="cell_empty">Row %1$d, column %2$d, empty</string>
+    <string name="cell_filled">Row %1$d, column %2$d, %3$s</string>
+</resources>
