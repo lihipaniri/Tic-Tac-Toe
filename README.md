@@ -8,7 +8,7 @@ A two-player Tic Tac Toe game on one Android device, built with Jetpack Compose 
 - The board survives rotation (`rememberSaveable`).
 - English and Hebrew.
 
-**Screen recording (1-3 min):** TODO: add the link here.
+**Screen recording (1-3 min):** [watch on Google Drive](https://drive.google.com/file/d/1Ja2bSosKLma5L6Pds-M6ClKvLTqyua2U/view?usp=sharing)
 
 ## How to run
 
