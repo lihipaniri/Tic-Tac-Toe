@@ -2,11 +2,13 @@ package com.colman.tictactoe.game
 
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.aspectRatio
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.rememberScrollState
@@ -43,7 +45,11 @@ fun GameRoute(modifier: Modifier = Modifier) {
     )
 }
 
-/** Stateless: shows a board and reports taps. Turn and result are derived from the board. */
+/**
+ * Stateless: shows a board and reports taps. Turn and result are derived from the board.
+ * Portrait stacks the info above the board. Landscape puts them side by side, so the
+ * whole board and Play again fit on a phone without scrolling.
+ */
 @Composable
 fun GameScreen(
     board: String,
@@ -52,28 +58,75 @@ fun GameScreen(
     modifier: Modifier = Modifier,
 ) {
     val result = gameResult(board)
-    Box(modifier = modifier.fillMaxSize(), contentAlignment = Alignment.TopCenter) {
-        Column(
-            modifier = Modifier
-                .widthIn(max = ContentMaxWidth)
-                .fillMaxWidth()
-                .verticalScroll(rememberScrollState())
-                .padding(MaterialTheme.spacing.l),
-            verticalArrangement = Arrangement.spacedBy(MaterialTheme.spacing.xl),
-            horizontalAlignment = Alignment.CenterHorizontally,
-        ) {
-            Text(
-                text = stringResource(R.string.app_name),
-                style = MaterialTheme.typography.headlineMedium,
-            )
-            GameStatus(result = result, currentPlayer = currentPlayer(board))
-            GameBoard(board = board, onCellClick = onCellClick)
-            if (result != GameResult.InProgress) {
-                Button(onClick = onPlayAgain) {
-                    Text(stringResource(R.string.play_again))
+    BoxWithConstraints(modifier = modifier.fillMaxSize(), contentAlignment = Alignment.TopCenter) {
+        if (maxWidth > maxHeight) {
+            Row(
+                modifier = Modifier
+                    .fillMaxSize()
+                    .padding(MaterialTheme.spacing.l),
+                horizontalArrangement = Arrangement.spacedBy(MaterialTheme.spacing.xl, Alignment.CenterHorizontally),
+                verticalAlignment = Alignment.CenterVertically,
+            ) {
+                GameBoard(
+                    board = board,
+                    onCellClick = onCellClick,
+                    modifier = Modifier
+                        .heightIn(max = ContentMaxWidth)
+                        .aspectRatio(1f, matchHeightConstraintsFirst = true),
+                )
+                Column(
+                    modifier = Modifier
+                        .weight(1f, fill = false)
+                        .verticalScroll(rememberScrollState()),
+                    verticalArrangement = Arrangement.spacedBy(MaterialTheme.spacing.xl),
+                    horizontalAlignment = Alignment.CenterHorizontally,
+                ) {
+                    GameHeader(result = result, currentPlayer = currentPlayer(board))
+                    if (result != GameResult.InProgress) {
+                        PlayAgainButton(onClick = onPlayAgain)
+                    }
+                }
+            }
+        } else {
+            Column(
+                modifier = Modifier
+                    .widthIn(max = ContentMaxWidth)
+                    .fillMaxWidth()
+                    .verticalScroll(rememberScrollState())
+                    .padding(MaterialTheme.spacing.l),
+                verticalArrangement = Arrangement.spacedBy(MaterialTheme.spacing.xl),
+                horizontalAlignment = Alignment.CenterHorizontally,
+            ) {
+                GameHeader(result = result, currentPlayer = currentPlayer(board))
+                GameBoard(board = board, onCellClick = onCellClick)
+                if (result != GameResult.InProgress) {
+                    PlayAgainButton(onClick = onPlayAgain)
                 }
             }
         }
+    }
+}
+
+/** The title and whose turn it is, or how the game ended. */
+@Composable
+fun GameHeader(result: GameResult, currentPlayer: Player, modifier: Modifier = Modifier) {
+    Column(
+        modifier = modifier,
+        verticalArrangement = Arrangement.spacedBy(MaterialTheme.spacing.xl),
+        horizontalAlignment = Alignment.CenterHorizontally,
+    ) {
+        Text(
+            text = stringResource(R.string.app_name),
+            style = MaterialTheme.typography.headlineMedium,
+        )
+        GameStatus(result = result, currentPlayer = currentPlayer)
+    }
+}
+
+@Composable
+fun PlayAgainButton(onClick: () -> Unit, modifier: Modifier = Modifier) {
+    Button(onClick = onClick, modifier = modifier) {
+        Text(stringResource(R.string.play_again))
     }
 }
 
@@ -180,6 +233,64 @@ private fun GameScreenDrawPreview() {
     TicTacToeTheme {
         Surface {
             GameScreen(board = "XOXXOOOXX", onCellClick = {}, onPlayAgain = {})
+        }
+    }
+}
+
+@ThemePreviews
+@Composable
+private fun GameStatusPreview() {
+    TicTacToeTheme {
+        Surface {
+            Column(verticalArrangement = Arrangement.spacedBy(MaterialTheme.spacing.s)) {
+                GameStatus(result = GameResult.InProgress, currentPlayer = Player.O)
+                GameStatus(result = GameResult.Win(Player.X), currentPlayer = Player.O)
+                GameStatus(result = GameResult.Draw, currentPlayer = Player.X)
+            }
+        }
+    }
+}
+
+@ThemePreviews
+@Composable
+private fun GameHeaderPreview() {
+    TicTacToeTheme {
+        Surface {
+            GameHeader(result = GameResult.InProgress, currentPlayer = Player.X)
+        }
+    }
+}
+
+@ThemePreviews
+@Composable
+private fun GameBoardPreview() {
+    TicTacToeTheme {
+        Surface {
+            GameBoard(board = "XO-OX---X", onCellClick = {})
+        }
+    }
+}
+
+@ThemePreviews
+@Composable
+private fun BoardCellPreview() {
+    TicTacToeTheme {
+        Surface {
+            Row(horizontalArrangement = Arrangement.spacedBy(MaterialTheme.spacing.s)) {
+                BoardCell(player = null, row = 0, column = 0, onClick = {}, modifier = Modifier.weight(1f))
+                BoardCell(player = Player.X, row = 0, column = 1, onClick = {}, modifier = Modifier.weight(1f))
+                BoardCell(player = Player.O, row = 0, column = 2, onClick = {}, modifier = Modifier.weight(1f))
+            }
+        }
+    }
+}
+
+@ThemePreviews
+@Composable
+private fun PlayAgainButtonPreview() {
+    TicTacToeTheme {
+        Surface {
+            PlayAgainButton(onClick = {})
         }
     }
 }
